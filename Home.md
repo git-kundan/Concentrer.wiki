@@ -17,10 +17,12 @@ Welcome to the Concentrer wiki!
   * **Break** { break_uuid,  break_type, last_pomodoro_uuid, break_time, time_spent (must be less than break_time), status }
   * **Counter** { pomodoro_uuid,  pomodoro_set_uuid (not blank), pomodoro_number_in_set (must be less than pomodoros_in_a_set) }
 * Architecture
-  * Flexible data storage - file system, cloud storage or database. 
-  * Flexible authentication
-  * Clojure based application layer - exposed via REST API
+  * Modular data storage - file system, cloud storage or database. 
+  * Modular authentication
+  * Application layer in Clojure - exposed via REST API
   * Flexible Client UIs - Desktop, Web UI, Mobile Clients
 * High Level Design
-API..
+  * 
 # Questions
+  Question 1.  *Where would the pomodoro ticks happen?*
+  _Pomodoro ticks will happen at client. Each client should be able to work independently. The client should be in continuous touch with the back-end so that current state and commands can be shared across multiple clients._
