@@ -1,19 +1,26 @@
 Welcome to the Concentrer wiki!
 # Requirements
 * Basic pomodoro functions - start/pause/stop a pomodoro and breaks
-* Adjustable small and big break times, pomodoro times - global setting, project, task and pomodoro wise setting
-* create, edit, delete projects, tasks and assign pomodoro goals
+* Adjustable small and big break times, pomodoro times - global setting, project, set, task and pomodoro wise setting
+* Create, edit, delete projects, tasks and assign pomodoro goals (sets)
 * Sounds and alarms - ticks and completion
 * Progress report - project, tasks, pomodoros completed, pending
 # Technical Design
 * Domain model
-** Pomodoro Global Settings { pomodoro_time, small_break_time, long_break_time, pomodoros_in_a_set }
-** Project { project_uuid, name (unique), pomodoro_goals (computed), pomodoro_time, small_break_time, long_break_time, pomodoros_in_a_set }
-** Tasks { task_uuid, project_uuid (can be blank, unallocated tasks), name (non - unique), pomodoro_goal (user entered, less than actual), pomodoro_time, small_break_time, long_break_time, pomodoros_in_a_set}
-** Set { pomodoro_set_uuid, task_uuid (can be blank),pomodoro_time, small_break_time, long_break_time, pomodoros_in_a_set }
-** Pomodoro { pomodoro_uuid,  pomodoro_set_uuid (not blank), pomodoro_number_in_set (must be less than pomodoros_in_a_set), pomodoro_time, time_spent, break_time }
-** Break { break_uuid,  break_type, last_pomodoro_uuid, break_time, time_spent (must be less than break_time), status }
-** Counter { pomodoro_uuid,  pomodoro_set_uuid (not blank), pomodoro_number_in_set (must be less than pomodoros_in_a_set) }
+  * **User Settings** { user-uuid, user-name}
+  * **Basic Authentication** { user-uuid, password }
+  * **Pomodoro Global Settings** { user-uuid, pomodoro-duration, small-break-duration, long-break-duration, pomodoros-in-a-set }
+  * **Project** { project-uuid, project-name (non-unique), target-pomodoros (aggregated from tasks), pomodoro-duration, small-break-duration, long-break-duration, pomodoros-in-a-set}
+  * **Tasks** { task-uuid, project-uuid (can be blank for free tasks not assigned to a project), task-name (non-unique), target-pomodoros (user entered), pomodoro_duration, small_break_duration, long_break_duration, pomodoros_in_a_set, completed_pomodoros}
+  * **Set** { set-uuid, task-uuid (can be blank),pomodoro-duration, small-break-duration, long-break-duration, pomodoros-in-a-set }
+  * **Pomodoro** { pomodoro-uuid,  pomodoro-set-uuid (not blank, required for break computation), sequence-number-in-set (must be less than pomodoros-in-a-set), pomodoro-duration, time-spent, break_time }
+  * **Break** { break_uuid,  break_type, last_pomodoro_uuid, break_time, time_spent (must be less than break_time), status }
+  * **Counter** { pomodoro_uuid,  pomodoro_set_uuid (not blank), pomodoro_number_in_set (must be less than pomodoros_in_a_set) }
 * Architecture
+  * Flexible data storage - file system, cloud storage or database. 
+  * Flexible authentication
+  * Clojure based application layer - exposed via REST API
+  * Flexible Client UIs - Desktop, Web UI, Mobile Clients
 * High Level Design
+API..
 # Questions
