@@ -24,5 +24,10 @@ Welcome to the Concentrer wiki!
 * High Level Design
   * 
 # Questions
-  Question 1.  *Where would the pomodoro ticks happen?*
-  _Pomodoro ticks will happen at client. Each client should be able to work independently. The client should be in continuous touch with the back-end so that current state and commands can be shared across multiple clients._
+  Question 1.  ***Where would the pomodoro ticks happen?***
+  Pomodoro ticks will happen at client. Each client should be able to work independently. The client should be in continuous touch with the back-end so that current state and commands can be shared across multiple clients.
+
+  Question 2. ***Will client maintain its own time to count ticks, or depend on system time?***
+Every tick, client should check system time and accordingly compute the duration of current pomodoro. If the duration happens to be negative, then an error should happen to reset the pomodoro and start again.
+  
+  
